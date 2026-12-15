@@ -240,5 +240,130 @@ window.PROJECTS = [
       store: 'https://apps.apple.com/ng/app/gobite/id6800733653',
       repo: '#'
     }
+  },
+  {
+    id: 'instacare', name: 'Instacare', kind: 'Health · Home radiology', emoji: '🩻', g: 'g7',
+    tagline: 'Book a home radiology visit and follow the radiographer live.',
+    summary: 'A patient app for home radiology: pick a scan, compare nearby centres, then track the visit live.',
+    highlights: ['Ultrasound, X-ray, CT and DEXA booked at home', 'Live radiographer tracking on the map', 'Reports and images delivered in the app'],
+    chips: ['Flutter', 'Laravel API', 'Google Maps', 'FCM'],
+    images: ['assets/projects/instacare/1.webp', 'assets/projects/instacare/2.webp', 'assets/projects/instacare/3.webp'],
+    cover: 'assets/projects/instacare/cover.webp',
+    icon: 'assets/projects/instacare/icon.png',
+    overview: 'The patient side of Instacare, a home radiology service running in Cairo and Giza. Patients choose a scan, compare nearby centres by rating, pick a day and time slot and pin their address on the map. From there they follow the radiographer on the way to them, get notified at each step and receive the report and images in the app, shareable with their doctor. Family members can be added and booked for from the same account.',
+    facts: [['Platforms', 'iOS & Android'], ['Category', 'Health · home radiology'], ['Backend', 'Laravel · MySQL'], ['Realtime', 'Live tracking · FCM']],
+    features: [
+      ['Scan booking', 'Ultrasound, X-ray, CT, Doppler, echo and bone density (DEXA) booked at home.'],
+      ['Centre comparison', 'Nearby centres with patient ratings, day and time slots, and an address pinned on the map.'],
+      ['Live visit tracking', 'The radiographer on the map with an estimated arrival, plus call and chat from inside the app.'],
+      ['Results in-app', 'Reports and images arrive as soon as they are ready, stay saved for later and can be shared with a doctor.'],
+      ['Family accounts', 'Family members added and booked for from one account, with saved addresses and favourite centres.'],
+      ['Referrals', 'Referring doctors send a patient for a home scan and follow the referral and its result.']
+    ],
+    stack: {
+      'Framework': ['Flutter', 'Dart'],
+      'Backend': ['Laravel API', 'MySQL'],
+      'Maps': ['Google Maps', 'Live location'],
+      'Messaging': ['Firebase Cloud Messaging'],
+      'Suite': ['Patient app', 'Radiographer app', 'Admin panel']
+    },
+    challenge: {
+      problem: 'One service, three surfaces: patients booking at home, radiographers executing visits in the field, and centres assigning the work. A visit has to look the same to all three while a patient watches a live position on a map and waits on a report.',
+      solution: 'A Flutter patient app and a separate Flutter app for radiographers sit on one Laravel and MySQL backend shared with the centres admin panel, so a booking, its assignment and its status come from a single source. Location updates and Firebase Cloud Messaging events drive the live map, the arrival estimate and the status timeline the patient follows.'
+    },
+    polish: [
+      'Arabic RTL interface',
+      'Booking wizard with time slots and a map address picker',
+      'Status timeline from booking to result ready',
+      'Family members and saved addresses in one account'
+    ],
+    links: {
+      play: 'https://play.google.com/store/apps/details?id=app.expresscare.triple',
+      store: 'https://apps.apple.com/eg/app/instacare-egypt/id6827546939',
+      repo: '#'
+    }
+  },
+  {
+    id: 'instacare-pro', name: 'Instacare Pro', kind: 'Health · Radiographer app', emoji: '🧑‍⚕️', g: 'g8',
+    tagline: 'The radiographer side: assigned visits, navigation, verification and reports.',
+    summary: 'The field app for Instacare radiographers: assigned home visits, navigation, on-site checks and reporting.',
+    highlights: ['Today and upcoming visits with patient details', 'Navigation with the patient following along live', 'Door-step verification, exam images and a one-tap report'],
+    chips: ['Flutter', 'Laravel API', 'Google Maps', 'FCM'],
+    images: ['assets/projects/instacare-pro/1.webp', 'assets/projects/instacare-pro/2.webp', 'assets/projects/instacare-pro/3.webp'],
+    cover: 'assets/projects/instacare-pro/cover.webp',
+    icon: 'assets/projects/instacare-pro/icon.png',
+    overview: 'The radiographer app in the Instacare suite, for the specialists who carry out the home visits. Visits assigned by the centre arrive organised by day, each with the exam type, address, patient details, preparation instructions and safety questions. The radiographer navigates to the patient, verifies identity at the door, uploads exam images with notes and sends the report back to the centre.',
+    facts: [['Platforms', 'iOS & Android'], ['Category', 'Health · field operations'], ['Backend', 'Laravel · MySQL'], ['Users', 'Registered radiographers']],
+    features: [
+      ['Visit schedule', 'Today and upcoming visits with exam type, address and time, plus a full history.'],
+      ['Visit detail', 'Patient data, preparation instructions and safety questions before setting off.'],
+      ['Navigation', 'Opens the map and routes to the patient, who follows the position and arrival time from their own app.'],
+      ['On-site checks', 'A verification code confirms the patient at the door before the exam starts.'],
+      ['Exam upload', 'Exam images and notes uploaded from the visit, with the report sent to the centre in one tap.'],
+      ['Availability', 'Working hours set in the app, with instant notifications on every new or changed visit.']
+    ],
+    stack: {
+      'Framework': ['Flutter', 'Dart'],
+      'Backend': ['Laravel API', 'MySQL'],
+      'Maps': ['Google Maps', 'Route navigation'],
+      'Messaging': ['Firebase Cloud Messaging'],
+      'Companion': ['Instacare patient app']
+    },
+    challenge: {
+      problem: 'Field work has to stay legible on a phone in someone else\'s hallway: which visit is next, where it is, who the patient is, what preparation they need, and what still has to be uploaded before the report can close.',
+      solution: 'The visit is one object moving through explicit states, from assigned to navigated to verified to reported, with the same state the centre sees in its admin panel. Each screen is a step in that sequence, so the radiographer always knows what is done and what is next, and the patient app reads the same status for its live tracking.'
+    },
+    polish: [
+      'Arabic RTL interface',
+      'Visit states shared with the patient app and the centre',
+      'Notifications for new and changed visits',
+      'Visit history kept per radiographer'
+    ],
+    links: {
+      play: 'https://play.google.com/store/apps/details?id=app.expresscarepro.triple',
+      store: 'https://apps.apple.com/eg/app/instacare-pro/id6827547457',
+      repo: '#'
+    }
+  },
+  {
+    id: 'wadi-aamal', name: 'Wadi Aamal', kind: 'Professional network', emoji: '💼', g: 'g9',
+    tagline: 'A professional network built on cards, not a CV.',
+    summary: 'An Arabic professional network where experts and business owners present themselves as cards and find each other.',
+    highlights: ['Profiles as cards: CV, portfolio, expertise, ideas, company, consultation', 'Feed, follows, likes and comments', 'One-to-one and group chat with photos, voice notes and files'],
+    chips: ['Flutter', 'Arabic RTL', 'Social feed', 'Chat'],
+    images: ['assets/projects/wadi-aamal/1.webp', 'assets/projects/wadi-aamal/2.webp', 'assets/projects/wadi-aamal/3.webp'],
+    cover: 'assets/projects/wadi-aamal/cover.webp',
+    icon: 'assets/projects/wadi-aamal/icon.png',
+    overview: 'Wadi Aamal is an Arabic professional network that replaces the flat CV with a set of cards: experience and courses, portfolio projects with photos and video, expertise and consulting services, a venture looking for a partner, a company with its departments, and consultations on offer. People browse a feed of profiles, follow whoever matters to them, and talk directly through chat. Every card and post carries its own visibility setting, and the app runs in Arabic and English.',
+    facts: [['Platforms', 'iOS'], ['Category', 'Professional network'], ['Language', 'Arabic & English'], ['Release', 'v1.0 · Dec 2026']],
+    features: [
+      ['Profile cards', 'CV, portfolio, expert, idea, company and consultation cards make up one profile.'],
+      ['Feed', 'Browse professional profiles, move between a person\'s cards, follow, save, like and comment.'],
+      ['Ideas', 'A venture posted as a card, with its owner looking for a partner or investment.'],
+      ['Consultations', 'Sessions offered as a card, alongside the expert\'s specialisation.'],
+      ['Chat', 'Text, photos, voice notes, documents and locations, one to one or in groups.'],
+      ['Privacy controls', 'Each card and post set to public, followers only or private, with phone and email hidden at will.']
+    ],
+    stack: {
+      'Framework': ['Flutter', 'Dart'],
+      'Localization': ['Arabic', 'English', 'Full RTL'],
+      'Product': ['Cards & feed', 'Chat', 'Per-card visibility'],
+      'Platforms': ['iOS']
+    },
+    challenge: {
+      problem: 'Six kinds of card have to live in one profile and one feed, each with its own visibility rule, while chat carries mixed media and the whole product reads right in Arabic and in English.',
+      solution: 'A card is one model with a type and its own visibility setting, so the profile, the feed and search all read from the same structure instead of six separate screens. Messaging sits in its own conversation layer that handles text, images, voice notes, documents and locations, and the interface flips between RTL Arabic and English from the same widgets.'
+    },
+    polish: [
+      'Arabic and English in one app',
+      'Visibility set per card and per post',
+      'Chat with voice notes, documents and shared locations',
+      'Public content browsable before signing up'
+    ],
+    links: {
+      play: '#',
+      store: 'https://apps.apple.com/eg/app/wadi-aamal/id6839602517',
+      repo: '#'
+    }
   }
 ];
